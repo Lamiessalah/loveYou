@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,6 +12,7 @@
 
 body {
   margin: 0;
+  width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
   background: #030204;
@@ -25,31 +24,42 @@ body {
 }
 
 .heart {
-  width: min(94vw, 760px);
+  width: min(96vw, 1050px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: clamp(3px, .65vh, 8px);
 }
 
-.line {
+.row {
   display: flex;
+  justify-content: space-evenly;
   align-items: center;
-  justify-content: space-between;
   white-space: nowrap;
-  height: 25px;
-  margin: auto;
+  width: 100%;
+}
+
+.row.split {
+  justify-content: space-between;
+}
+
+.part {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  white-space: nowrap;
+  width: 46%;
 }
 
 .word {
   display: inline-block;
   opacity: 0;
   color: #ff668c;
+  font-weight: 600;
   text-shadow:
     0 0 5px #ff315f,
     0 0 12px #ff315f;
-  animation: appear .7s ease forwards;
-  font-weight: 600;
+  animation: appear .8s ease forwards;
 }
 
 .word:nth-child(even) {
@@ -60,7 +70,7 @@ body {
 @keyframes appear {
   from {
     opacity: 0;
-    transform: translateY(12px) scale(.8);
+    transform: translateY(10px) scale(.8);
   }
   to {
     opacity: 1;
@@ -68,6 +78,12 @@ body {
   }
 }
 
+@media (max-width: 500px) {
+  .heart {
+    width: 98vw;
+    gap: 5px;
+  }
+}
 </style>
 </head>
 
@@ -76,126 +92,154 @@ body {
 <div class="heart" id="heart"></div>
 
 <script>
-
 const phrases = [
-"I love you",
-"Te amo",
-"Je t'aime",
-"Ich liebe dich",
-"Ti amo",
-"Eu te amo",
-"Ik hou van jou",
-"Jag älskar dig",
-"Jeg elsker deg",
-"Rakastan sinua",
-"Ég elska þig",
-"Kocham cię",
-"Miluji tě",
-"Szeretlek",
-"Te iubesc",
-"Σ' αγαπώ",
-"Я тебя люблю",
-"Я тебе кохаю",
-"Seni seviyorum",
-"أحبك",
-"دوستت دارم",
-"אני אוהב אותך",
-"मैं तुमसे प्यार करता हूँ",
-"আমি তোমাকে ভালোবাসি",
-"ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
-"நான் உன்னை காதலிக்கிறேன்",
-"ฉันรักคุณ",
-"我爱你",
-"愛してる",
-"사랑해",
-"Aku cinta kamu",
-"Saya cintakan awak",
-"Mahal kita",
-"Nakupenda",
-"Ngiyakuthanda",
-"Ek is lief vir jou",
-"Mo nifẹ rẹ",
-"Tá grá agam duit",
-"Rwy'n dy garu di",
-"Maite zaitut",
-"T'estimo",
-"Quérote",
-"Volim te",
-"Волим те",
-"Обичам те",
-"Të dua",
-"Ես քեզ սիրում եմ",
-"მიყვარხარ"
+  "I love you",
+  "أحبك",
+  "Te amo",
+  "Je t'aime",
+  "Ich liebe dich",
+  "Ti amo",
+  "Eu te amo",
+  "Ik hou van jou",
+  "Jag älskar dig",
+  "Jeg elsker deg",
+  "Jeg elsker dig",
+  "Rakastan sinua",
+  "Ég elska þig",
+  "Kocham cię",
+  "Miluji tě",
+  "Szeretlek",
+  "Te iubesc",
+  "Σ' αγαπώ",
+  "Я тебя люблю",
+  "Я тебе кохаю",
+  "Seni seviyorum",
+  "Mahal kita",
+  "Nakupenda",
+  "Ngiyakuthanda",
+  "Ek is lief vir jou",
+  "Mo nifẹ rẹ",
+  "Tá grá agam duit",
+  "Rwy'n dy garu di",
+  "Maite zaitut",
+  "T'estimo",
+  "Quérote",
+  "Volim te",
+  "Волим те",
+  "Обичам те",
+  "Të dua",
+  "Ես քեզ սիրում եմ",
+  "მიყვარხარ",
+  "دوستت دارم",
+  "אני אוהב אותך",
+  "मैं तुमसे प्यार करता हूँ",
+  "আমি তোমাকে ভালোবাসি",
+  "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
+  "நான் உன்னை காதலிக்கிறேன்",
+  "ฉันรักคุณ",
+  "我爱你",
+  "愛してる",
+  "사랑해",
+  "Aku cinta kamu",
+  "Saya cintakan awak",
+  "Tôi yêu bạn",
+  "ខ្ញុំស្រឡាញ់អ្នក",
+  "ຂ້ອຍຮັກເຈົ້າ"
 ];
 
-const rowCounts = [4, 6, 7, 7, 7, 7, 6, 4];
-
-const widths = [
-  "70%", "88%", "100%", "100%",
-  "94%", "82%", "64%", "42%"
+const plan = [
+  {parts:[2,2], width:"76%"},
+  {parts:[3,3], width:"88%"},
+  {count:7, width:"80%"},
+  {count:7, width:"92%"},
+  {count:7, width:"100%"},
+  {count:6, width:"96%"},
+  {count:5, width:"86%"},
+  {count:4, width:"74%"},
+  {count:3, width:"60%"},
+  {count:2, width:"44%"},
+  {count:1, width:"26%"}
 ];
 
 const heart = document.getElementById("heart");
 
 let index = 0;
+let delay = 0;
 
-rowCounts.forEach((count, rowIndex) => {
-
-  const row = document.createElement("div");
-  row.className = "line";
-  row.style.width = widths[rowIndex];
-
+function createWords(container, count) {
   for (let i = 0; i < count; i++) {
-
     const word = document.createElement("span");
+
     word.className = "word";
     word.textContent = phrases[index];
 
-    word.style.animationDelay =
-      (index * 0.13) + "s";
+    word.style.animationDelay = delay + "s";
 
-    row.appendChild(word);
+    container.appendChild(word);
+
     index++;
+    delay += 0.17;
+  }
+}
 
+plan.forEach((item, rowIndex) => {
+  const row = document.createElement("div");
+
+  row.className = "row";
+  row.style.width = item.width;
+
+  if (item.parts) {
+    row.classList.add("split");
+
+    item.parts.forEach(count => {
+      const part = document.createElement("div");
+      part.className = "part";
+
+      createWords(part, count);
+      row.appendChild(part);
+    });
+
+  } else {
+    createWords(row, item.count);
   }
 
   heart.appendChild(row);
-
 });
 
 function fitWords() {
-
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
 
-  document.querySelectorAll(".line").forEach(row => {
+  document.querySelectorAll(".row, .part").forEach(container => {
+    const words = [...container.children];
 
-    const words = [...row.children];
+    if (!words.length) return;
 
-    ctx.font = "600 12px Arial";
+    const available = container.clientWidth;
+    const gap = Math.max(3, available * 0.012);
+
+    ctx.font = "600 14px Arial";
 
     const total = words.reduce((sum, word) => {
       return sum + ctx.measureText(word.textContent).width;
     }, 0);
 
-    const gap = (words.length - 1) * 5;
-    const available = row.clientWidth - gap;
-
     const size = Math.max(
-      6,
-      Math.min(13, 12 * available / total)
+      6.5,
+      Math.min(17, 14 * (available - gap * words.length) / total)
     );
 
-    row.style.fontSize = size + "px";
-
+    words.forEach(word => {
+      word.style.fontSize = size + "px";
+    });
   });
-
 }
 
 fitWords();
-window.addEventListener("resize", fitWords);
 
+window.addEventListener("resize", fitWords);
 </script>
 
 </body>
 </html>
+
