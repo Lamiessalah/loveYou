@@ -1,196 +1,201 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Love in Every Language</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Love You</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  background: #050207;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   min-height: 100vh;
+  min-height: 100dvh;
+  background: #030204;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
+  font-family: Arial, sans-serif;
 }
-canvas {
-  width: min(100vw, 800px);
-  height: auto;
-  display: block;
+
+.heart {
+  width: min(94vw, 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
 }
+
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+  height: 25px;
+  margin: auto;
+}
+
+.word {
+  display: inline-block;
+  opacity: 0;
+  color: #ff668c;
+  text-shadow:
+    0 0 5px #ff315f,
+    0 0 12px #ff315f;
+  animation: appear .7s ease forwards;
+  font-weight: 600;
+}
+
+.word:nth-child(even) {
+  color: #ffd0dc;
+  text-shadow: 0 0 9px #ff789d;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 </style>
 </head>
+
 <body>
-<canvas id="heart" width="900" height="900"></canvas>
+
+<div class="heart" id="heart"></div>
 
 <script>
+
 const phrases = [
-"I love you","Te amo","Je t'aime","Ich liebe dich",
-"Ti amo","Eu te amo","Seni seviyorum","Я тебя люблю",
-"Я тебе кохаю","Люблю тебя","사랑해","愛してる",
-"我爱你","我愛你","ฉันรักคุณ","Anh yêu em",
-"Aku cinta kamu","Saya cintakan awak","Mahal kita",
-"Nakupenda","Ngiyakuthanda","Ek is lief vir jou",
-"Ik hou van jou","Jag älskar dig","Jeg elsker deg",
-"Jeg elsker dig","Rakastan sinua","Ég elska þig",
-"Kocham cię","Miluji tě","Ľúbim ťa",
-"Szeretlek","Te iubesc","Обичам те",
-"Σ' αγαπώ","Të dua","Volim te","Ljubim te",
-"Te iubesc","Maite zaitut","T'estimo",
-"Quérote","Rwy'n dy garu di","Tá grá agam duit",
-"Mi amas vin","Te amo","Mən səni sevirəm",
-"Men seni sevaman","Мен сені сүйемін",
-"Би чамд хайртай","Ես քեզ սիրում եմ",
-"მიყვარხარ","دوستت دارم","أحبك",
-"بحبك","میں تم سے محبت کرتا ہوں",
-"मैं तुमसे प्यार करता हूँ","আমি তোমাকে ভালোবাসি",
-"ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ","હું તને પ્રેમ કરું છું",
-"मी तुझ्यावर प्रेम करतो","म तिमीलाई माया गर्छु",
-"මම ඔයාට ආදරෙයි","ខ្ញុំស្រឡាញ់អ្នក",
-"ຂ້ອຍຮັກເຈົ້າ","မင်းကိုချစ်တယ်",
-"我爱你","愛してる","사랑해",
-"Mo nifẹ rẹ","Ina son ka","Waan ku jeclahay",
-"Tiako ianao","Aroha ahau ki a koe",
-"Aloha au iā ʻoe","Ou te alofa ia te oe",
-"Mwen renmen ou","Mi luv yuh",
-"Ech hunn dech gär","Ma armastan sind",
-"Es tevi mīlu","Aš tave myliu",
-"Те сакам","Я цябе кахаю",
-"Te quiero","Je t'adore","I love you"
+"I love you",
+"Te amo",
+"Je t'aime",
+"Ich liebe dich",
+"Ti amo",
+"Eu te amo",
+"Ik hou van jou",
+"Jag älskar dig",
+"Jeg elsker deg",
+"Rakastan sinua",
+"Ég elska þig",
+"Kocham cię",
+"Miluji tě",
+"Szeretlek",
+"Te iubesc",
+"Σ' αγαπώ",
+"Я тебя люблю",
+"Я тебе кохаю",
+"Seni seviyorum",
+"أحبك",
+"دوستت دارم",
+"אני אוהב אותך",
+"मैं तुमसे प्यार करता हूँ",
+"আমি তোমাকে ভালোবাসি",
+"ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
+"நான் உன்னை காதலிக்கிறேன்",
+"ฉันรักคุณ",
+"我爱你",
+"愛してる",
+"사랑해",
+"Aku cinta kamu",
+"Saya cintakan awak",
+"Mahal kita",
+"Nakupenda",
+"Ngiyakuthanda",
+"Ek is lief vir jou",
+"Mo nifẹ rẹ",
+"Tá grá agam duit",
+"Rwy'n dy garu di",
+"Maite zaitut",
+"T'estimo",
+"Quérote",
+"Volim te",
+"Волим те",
+"Обичам те",
+"Të dua",
+"Ես քեզ սիրում եմ",
+"მიყვარხარ"
 ];
 
-const canvas = document.getElementById("heart");
-const ctx = canvas.getContext("2d");
+const rowCounts = [4, 6, 7, 7, 7, 7, 6, 4];
 
-const W = 900, H = 900;
-const cx = 450, cy = 440;
-const sx = 300, sy = 280;
+const widths = [
+  "70%", "88%", "100%", "100%",
+  "94%", "82%", "64%", "42%"
+];
 
-function inside(x,y) {
-  return Math.pow(x*x+y*y-1,3)-x*x*y*y*y <= 0;
-}
+const heart = document.getElementById("heart");
 
-let seed = 123;
-function random() {
-  seed = (seed * 16807) % 2147483647;
-  return (seed-1)/2147483646;
-}
-
-let order = [...phrases];
-for(let i=order.length-1;i>0;i--){
-  let j=Math.floor(random()*(i+1));
-  [order[i],order[j]]=[order[j],order[i]];
-}
-
-let positions = [];
 let index = 0;
 
-for(let y=1.12;y>=-1.27;y-=0.085) {
-  let start=null, end=null;
-  for(let x=-1.35;x<=1.35;x+=0.004) {
-    if(inside(x,y)) {
-      if(start===null) start=x;
-      end=x;
-    }
+rowCounts.forEach((count, rowIndex) => {
+
+  const row = document.createElement("div");
+  row.className = "line";
+  row.style.width = widths[rowIndex];
+
+  for (let i = 0; i < count; i++) {
+
+    const word = document.createElement("span");
+    word.className = "word";
+    word.textContent = phrases[index];
+
+    word.style.animationDelay =
+      (index * 0.13) + "s";
+
+    row.appendChild(word);
+    index++;
+
   }
 
-  if(start===null) continue;
+  heart.appendChild(row);
 
-  let left=cx+start*sx+8;
-  let right=cx+end*sx-8;
-  let width=right-left;
-  let fontSize=14;
-  ctx.font=`bold ${fontSize}px Arial`;
+});
 
-  let line=[];
-  let cursor=left;
-  let attempts=0;
+function fitWords() {
 
-  while(cursor<right && attempts<phrases.length*2) {
-    attempts++;
-    let phrase=order[index%order.length];
-    let w=ctx.measureText(phrase).width;
-    if(cursor+w<=right) {
-      line.push({
-        text:phrase,
-        x:cursor+w/2,
-        y:cy-y*sy,
-        size:fontSize,
-        time:positions.length*45
-      });
-      cursor+=w+13;
-      index++;
-    } else {
-      index++;
-    }
-  }
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
 
-  if(line.length) {
-    let used=cursor-left-13;
-    let offset=(width-used)/2;
-    line.forEach(p=>{
-      p.x+=offset;
-      positions.push(p);
-    });
-  }
+  document.querySelectorAll(".line").forEach(row => {
+
+    const words = [...row.children];
+
+    ctx.font = "600 12px Arial";
+
+    const total = words.reduce((sum, word) => {
+      return sum + ctx.measureText(word.textContent).width;
+    }, 0);
+
+    const gap = (words.length - 1) * 5;
+    const available = row.clientWidth - gap;
+
+    const size = Math.max(
+      6,
+      Math.min(13, 12 * available / total)
+    );
+
+    row.style.fontSize = size + "px";
+
+  });
+
 }
 
-const colors=["#ff647d","#f52c50","#ff8a9b",
-"#e91e46","#ffb0ba","#fa526f"];
+fitWords();
+window.addEventListener("resize", fitWords);
 
-const start=performance.now();
-const duration=45;
-let finished=false;
-
-function draw(now) {
-  ctx.clearRect(0,0,W,H);
-
-  let elapsed=now-start;
-  let visible=Math.min(
-    positions.length,
-    Math.floor(elapsed/duration)
-  );
-
-  for(let i=0;i<visible;i++) {
-    let p=positions[i];
-    let age=elapsed-i*duration;
-    let alpha=Math.min(1,age/400);
-    let color=colors[i%colors.length];
-
-    ctx.save();
-    ctx.globalAlpha=alpha;
-    ctx.textAlign="center";
-    ctx.textBaseline="middle";
-    ctx.font=`bold ${p.size}px Arial`;
-    ctx.shadowColor=color;
-    ctx.shadowBlur=8;
-    ctx.fillStyle=color;
-    ctx.fillText(p.text,p.x,p.y);
-    ctx.restore();
-  }
-
-  if(visible>=positions.length) {
-    finished=true;
-    if(Math.floor(now/350)%5===0) {
-      let p=positions[Math.floor(now/350)%positions.length];
-      ctx.save();
-      ctx.textAlign="center";
-      ctx.font=`bold ${p.size}px Arial`;
-      ctx.shadowColor="#ffffff";
-      ctx.shadowBlur=20;
-      ctx.fillStyle="#ffffff";
-      ctx.fillText(p.text,p.x,p.y);
-      ctx.restore();
-    }
-  }
-
-  requestAnimationFrame(draw);
-}
-
-requestAnimationFrame(draw);
 </script>
+
 </body>
 </html>
