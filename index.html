@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,239 +8,211 @@
 
 <style>
 * {
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  background: #030204;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  font-family: Arial, sans-serif;
+    background: #000;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
 }
 
-.heart {
-  width: min(96vw, 1050px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(3px, .65vh, 8px);
-}
-
-.row {
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-  white-space: nowrap;
-  width: 100%;
-}
-
-.row.split {
-  justify-content: space-between;
-}
-
-.part {
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-  white-space: nowrap;
-  width: 46%;
+#heart {
+    width: min(96vw, 620px);
+    height: auto;
+    overflow: visible;
 }
 
 .word {
-  display: inline-block;
-  opacity: 0;
-  color: #ff668c;
-  font-weight: 600;
-  text-shadow:
-    0 0 5px #ff315f,
-    0 0 12px #ff315f;
-  animation: appear .8s ease forwards;
-}
-
-.word:nth-child(even) {
-  color: #ffd0dc;
-  text-shadow: 0 0 9px #ff789d;
+    opacity: 0;
+    animation: appear 0.8s ease forwards;
+    font-family: Arial, sans-serif;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: middle;
 }
 
 @keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(.8);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@media (max-width: 500px) {
-  .heart {
-    width: 98vw;
-    gap: 5px;
-  }
+    from {
+        opacity: 0;
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="heart" id="heart"></div>
+<svg id="heart" viewBox="0 0 400 400">
+    <defs>
+        <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <path id="heartPath"
+    d="M200 350
+       C170 320 45 235 45 145
+       C45 70 140 35 200 115
+       C260 35 355 70 355 145
+       C355 235 230 320 200 350"
+    fill="none"/>
+</svg>
 
 <script>
+
 const phrases = [
-  "I love you",
-  "أحبك",
-  "Te amo",
-  "Je t'aime",
-  "Ich liebe dich",
-  "Ti amo",
-  "Eu te amo",
-  "Ik hou van jou",
-  "Jag älskar dig",
-  "Jeg elsker deg",
-  "Jeg elsker dig",
-  "Rakastan sinua",
-  "Ég elska þig",
-  "Kocham cię",
-  "Miluji tě",
-  "Szeretlek",
-  "Te iubesc",
-  "Σ' αγαπώ",
-  "Я тебя люблю",
-  "Я тебе кохаю",
-  "Seni seviyorum",
-  "Mahal kita",
-  "Nakupenda",
-  "Ngiyakuthanda",
-  "Ek is lief vir jou",
-  "Mo nifẹ rẹ",
-  "Tá grá agam duit",
-  "Rwy'n dy garu di",
-  "Maite zaitut",
-  "T'estimo",
-  "Quérote",
-  "Volim te",
-  "Волим те",
-  "Обичам те",
-  "Të dua",
-  "Ես քեզ սիրում եմ",
-  "მიყვარხარ",
-  "دوستت دارم",
-  "אני אוהב אותך",
-  "मैं तुमसे प्यार करता हूँ",
-  "আমি তোমাকে ভালোবাসি",
-  "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
-  "நான் உன்னை காதலிக்கிறேன்",
-  "ฉันรักคุณ",
-  "我爱你",
-  "愛してる",
-  "사랑해",
-  "Aku cinta kamu",
-  "Saya cintakan awak",
-  "Tôi yêu bạn",
-  "ខ្ញុំស្រឡាញ់អ្នក",
-  "ຂ້ອຍຮັກເຈົ້າ"
+"I love you",
+"Te amo",
+"Je t'aime",
+"Ich liebe dich",
+"Ti amo",
+"Eu te amo",
+"Ik hou van jou",
+"Jag älskar dig",
+"Jeg elsker deg",
+"Rakastan sinua",
+"Éc te iubesc",
+"Kocham cię",
+"Milují tě",
+"Szeretlek",
+"Я тебя люблю",
+"Σ' αγαπώ",
+"Люблю тебя",
+"أحبك",
+"میں تم سے محبت کرتا ہوں",
+"我爱你",
+"愛してる",
+"사랑해",
+"ฉันรักคุณ",
+"Aku cinta kamu",
+"मुझे तुमसे प्यार है",
+"હું તને પ્રેમ કરું છું",
+"હું તને ચાહું છું",
+"Ngiyakuthanda",
+"Nakupenda",
+"Mo nifẹ rẹ",
+"Te quiero",
+"Tá grá agam duit",
+"Rwy'n dy garu di",
+"Maite zaitut",
+"მიყვარხარ",
+"Обичам те",
+"Те сакам",
+"Volim te",
+"Я тебе кохаю"
 ];
 
-const plan = [
-  {parts:[2,2], width:"76%"},
-  {parts:[3,3], width:"88%"},
-  {count:7, width:"80%"},
-  {count:7, width:"92%"},
-  {count:7, width:"100%"},
-  {count:6, width:"96%"},
-  {count:5, width:"86%"},
-  {count:4, width:"74%"},
-  {count:3, width:"60%"},
-  {count:2, width:"44%"},
-  {count:1, width:"26%"}
+const svg = document.getElementById("heart");
+const path = document.getElementById("heartPath");
+
+const length = path.getTotalLength();
+
+const colors = [
+    "#ff668f",
+    "#ffd1df",
+    "#ff386d",
+    "#ff9eb9"
 ];
 
-const heart = document.getElementById("heart");
+const canvas = document.createElement("canvas");
+const ctx = canvas.getContext("2d");
 
-let index = 0;
-let delay = 0;
+let fontSize = 12;
+let gap = 9;
 
-function createWords(container, count) {
-  for (let i = 0; i < count; i++) {
-    const word = document.createElement("span");
+// Fit all words around the heart without overlapping
+function getTotalWidth(size) {
+    ctx.font = `600 ${size}px Arial`;
 
-    word.className = "word";
-    word.textContent = phrases[index];
-
-    word.style.animationDelay = delay + "s";
-
-    container.appendChild(word);
-
-    index++;
-    delay += 0.17;
-  }
+    return phrases.reduce((sum, phrase) => {
+        return sum + ctx.measureText(phrase).width + gap;
+    }, 0);
 }
 
-plan.forEach((item, rowIndex) => {
-  const row = document.createElement("div");
+while (getTotalWidth(fontSize) > length * 0.94 && fontSize > 7) {
+    fontSize -= 0.25;
+}
 
-  row.className = "row";
-  row.style.width = item.width;
+ctx.font = `600 ${fontSize}px Arial`;
 
-  if (item.parts) {
-    row.classList.add("split");
+const widths = phrases.map(phrase =>
+    ctx.measureText(phrase).width + gap
+);
 
-    item.parts.forEach(count => {
-      const part = document.createElement("div");
-      part.className = "part";
+const totalWidth = widths.reduce((a, b) => a + b, 0);
+const available = length * 0.94;
+const spacingFactor = Math.min(1, available / totalWidth);
 
-      createWords(part, count);
-      row.appendChild(part);
-    });
+let currentDistance = (length - totalWidth * spacingFactor) / 2;
 
-  } else {
-    createWords(row, item.count);
-  }
+phrases.forEach((phrase, index) => {
 
-  heart.appendChild(row);
-});
+    const wordWidth = widths[index];
+    const distance = currentDistance + (wordWidth * spacingFactor) / 2;
 
-function fitWords() {
-  const canvas = document.createElement("canvas");
-  const ctx = canvas.getContext("2d");
+    const point = path.getPointAtLength(distance);
 
-  document.querySelectorAll(".row, .part").forEach(container => {
-    const words = [...container.children];
-
-    if (!words.length) return;
-
-    const available = container.clientWidth;
-    const gap = Math.max(3, available * 0.012);
-
-    ctx.font = "600 14px Arial";
-
-    const total = words.reduce((sum, word) => {
-      return sum + ctx.measureText(word.textContent).width;
-    }, 0);
-
-    const size = Math.max(
-      6.5,
-      Math.min(17, 14 * (available - gap * words.length) / total)
+    const before = path.getPointAtLength(
+        Math.max(0, distance - 1)
     );
 
-    words.forEach(word => {
-      word.style.fontSize = size + "px";
-    });
-  });
-}
+    const after = path.getPointAtLength(
+        Math.min(length, distance + 1)
+    );
 
-fitWords();
+    let angle = Math.atan2(
+        after.y - before.y,
+        after.x - before.x
+    ) * 180 / Math.PI;
 
-window.addEventListener("resize", fitWords);
+    // Keep every word readable
+    if (angle > 90 || angle < -90) {
+        angle += 180;
+    }
+
+    const word = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "text"
+    );
+
+    word.textContent = phrase;
+
+    word.setAttribute("x", point.x);
+    word.setAttribute("y", point.y);
+
+    word.setAttribute(
+        "transform",
+        `rotate(${angle} ${point.x} ${point.y})`
+    );
+
+    word.setAttribute("font-size", fontSize);
+    word.setAttribute("fill", colors[index % colors.length]);
+    word.setAttribute("filter", "url(#glow)");
+    word.setAttribute("class", "word");
+
+    word.style.animationDelay = `${index * 0.4}s`;
+
+    svg.appendChild(word);
+
+    currentDistance += wordWidth * spacingFactor;
+});
+
 </script>
 
 </body>
 </html>
-
